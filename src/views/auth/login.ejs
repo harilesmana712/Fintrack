@@ -1,0 +1,55 @@
+<div class="login-header">
+
+  <h2>Welcome back</h2>
+
+  <p class="subtitle">
+    Sign in to continue managing your finances.
+  </p>
+
+</div>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="auth-error">
+    <strong>Login failed.</strong>
+    <%= error %>
+  </div>
+<% } %>
+
+<form action="/login" method="POST">
+
+  <label for="email">
+    Email address
+  </label>
+
+  <input
+    id="email"
+    type="email"
+    name="email"
+    placeholder="you@example.com"
+    autocomplete="email"
+    required
+  >
+
+  <label for="password">
+    Password
+  </label>
+
+  <input
+    id="password"
+    type="password"
+    name="password"
+    placeholder="Enter your password"
+    autocomplete="current-password"
+    required
+  >
+
+  <button type="submit">
+    Sign In
+  </button>
+
+</form>
+
+<p>
+  Don't have an account?
+  <a href="/register">Create an account</a>
+</p>

@@ -1,0 +1,22 @@
+<h2>Register FinTrack</h2>
+
+<% if (error) { %>
+  <p style="color: red;"><strong>Error:</strong> <%= error %></p>
+<% } %>
+
+<form action="/register" method="POST">
+  <label>Name:</label><br>
+  <input type="text" name="name" required><br><br>
+  
+  <label>Email:</label><br>
+  <input type="email" name="email" required><br><br>
+  
+  <label>Password:</label><br>
+  <input type="password" name="password" required><br><br>
+
+  <label>Confirm Password:</label><br>
+  <input type="password" name="confirmPassword" required><br><br>
+  
+  <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="/login">Login here</a>.</p>

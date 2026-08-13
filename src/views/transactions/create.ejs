@@ -1,0 +1,32 @@
+<h2>Add Transaction</h2>
+
+<% if (error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+<form action="/transactions" method="POST" style="max-width: 400px;">
+  <label>Type:</label><br>
+  <select name="type" required style="width: 100%; padding: 8px; margin-bottom: 15px;">
+    <option value="expense">Expense</option>
+    <option value="income">Income</option>
+  </select>
+
+  <label>Category:</label><br>
+  <select name="category_id" required style="width: 100%; padding: 8px; margin-bottom: 15px;">
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat.id %>"><%= cat.name %> (<%= cat.type %>)</option>
+    <% }) %>
+  </select>
+
+  <label>Amount (Rp):</label><br>
+  <input type="number" name="amount" min="1" step="1" required style="width: 100%; padding: 8px; margin-bottom: 15px;">
+
+  <label>Date:</label><br>
+  <input type="date" name="transaction_date" required style="width: 100%; padding: 8px; margin-bottom: 15px;">
+
+  <label>Description (Optional):</label><br>
+  <input type="text" name="description" style="width: 100%; padding: 8px; margin-bottom: 20px;">
+
+  <button type="submit" style="padding: 10px 15px;">Save Transaction</button>
+  <a href="/transactions" style="margin-left: 10px;">Cancel</a>
+</form>

@@ -1,0 +1,41 @@
+{
+ "name": "fintrack",
+ "version": "1.0.0",
+ "description": "Personal Finance Management Web Application",
+ "main": "dist/server.js",
+ "type": "commonjs",
+ "scripts": {
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "start": "node dist/server.js",
+  "typecheck": "tsc --noEmit",
+  "lint": "eslint .",
+  "format": "prettier --write ."
+ },
+ "keywords": [],
+ "author": "",
+ "license": "ISC",
+ "dependencies": {
+  "@fastify/cookie": "^11.1.2",
+  "@fastify/formbody": "^9.0.0",
+  "@fastify/static": "^10.1.3",
+  "@fastify/view": "^12.0.0",
+  "bcryptjs": "^3.0.3",
+  "dotenv": "^17.4.2",
+  "ejs": "^6.0.1",
+  "fastify": "^5.11.3",
+  "jsonwebtoken": "^9.0.3",
+  "pg": "^8.23.0"
+ },
+ "devDependencies": {
+  "@types/bcryptjs": "^2.4.6",
+  "@types/ejs": "^3.1.5",
+  "@types/jsonwebtoken": "^9.0.10",
+  "@types/node": "^26.2.0",
+  "@types/pg": "^8.21.0",
+  "eslint": "^10.8.1",
+  "prettier": "^3.9.6",
+  "tsx": "^4.23.12",
+  "typescript": "^7.0.2"
+ }
+}

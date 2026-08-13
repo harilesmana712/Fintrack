@@ -1,0 +1,34 @@
+<h2>Emergency Fund</h2>
+<div style="max-width: 600px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+  <% if (fund) { 
+       const progress = Math.min((fund.current_amount / fund.target_amount) * 100, 100).toFixed(1);
+  %>
+    <div style="margin-bottom: 25px;">
+      <h3 style="margin-top: 0;">Status: <%= progress %>% Funded</h3>
+      <p>Target: <strong>Rp <%= Number(fund.target_amount).toLocaleString('id-ID') %></strong></p>
+      <p>Current: <strong>Rp <%= Number(fund.current_amount).toLocaleString('id-ID') %></strong></p>
+      
+      <div style="width: 100%; background: #e9ecef; border-radius: 8px; height: 24px; margin-top: 10px;">
+        <div style="width: <%= progress %>%; background: #17a2b8; height: 100%; border-radius: 8px; text-align: center; color: white; font-size: 13px; line-height: 24px;">
+          <%= progress %>%
+        </div>
+      </div>
+    </div>
+  <% } else { %>
+    <p>You haven't set up an emergency fund yet.</p>
+  <% } %>
+
+  <h3 style="border-top: 1px solid #eee; padding-top: 15px;"><%= fund ? 'Update Fund' : 'Setup Fund' %></h3>
+  <form action="/emergency-fund" method="POST">
+    <label style="display:block; margin-bottom: 5px;">Target Amount (Rp):</label>
+    <input type="number" name="target_amount" value="<%= fund ? fund.target_amount : '' %>" required style="width: 100%; padding: 8px; margin-bottom: 15px; box-sizing: border-box;">
+
+    <label style="display:block; margin-bottom: 5px;">Current Saved (Rp):</label>
+    <input type="number" name="current_amount" value="<%= fund ? fund.current_amount : '0' %>" required style="width: 100%; padding: 8px; margin-bottom: 15px; box-sizing: border-box;">
+    
+    <label style="display:block; margin-bottom: 5px;">Monthly Contribution Target (Rp):</label>
+    <input type="number" name="monthly_contribution" value="<%= fund ? fund.monthly_contribution : '0' %>" required style="width: 100%; padding: 8px; margin-bottom: 20px; box-sizing: border-box;">
+
+    <button type="submit" style="width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px;">Save Emergency Fund Data</button>
+  </form>
+</div>

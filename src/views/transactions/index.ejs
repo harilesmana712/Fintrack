@@ -1,0 +1,71 @@
+<h2>Transactions</h2>
+<a href="/transactions/create"><button>+ Add Transaction</button></a>
+
+
+<form method="GET" action="/transactions" style="margin-top: 20px; margin-bottom: 20px;">
+  <select name="type">
+    <option value="">All Types</option>
+    <option value="income" <%= query.type === 'income' ? 'selected' : '' %>>Income</option>
+    <option value="expense" <%= query.type === 'expense' ? 'selected' : '' %>>Expense</option>
+  </select>
+  <button type="submit">Filter</button>
+</form>
+
+<% if (transactions.length === 0) { %>
+  
+  <div style="padding: 20px; background: #f8f9fa; border: 1px solid #ddd; text-align: center;">
+    <p>No transactions yet. Start tracking your finances by adding your first transaction.</p>
+  </div>
+<% } else { %>
+  
+  <div style="overflow-x: auto;">
+    <table border="1" width="100%" cellpadding="8" style="border-collapse: collapse; min-width: 600px;">
+      <thead>
+        <tr>
+          <th style="text-align: left;">Date</th>
+          <th style="text-align: left;">Category</th>
+          <th style="text-align: left;">Type</th>
+          <th style="text-align: right;">Amount</th>
+          <th style="text-align: left;">Description</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% transactions.forEach(tx => { %>
+          <tr>
+            <td><%= new Date(tx.transaction_date).toLocaleDateString() %></td>
+            <td><%= tx.category_name %></td>
+            <td>
+              <span style="color: <%= tx.type === 'income' ? 'green' : 'red' %>;">
+                <%= tx.type %>
+              </span>
+            </td>
+            <td style="text-align: right;">Rp <%= Number(tx.amount).toLocaleString('id-ID') %></td>
+            <td><%= tx.description || '-' %></td>
+            <td style="text-align: center;">
+              <form action="/transactions/<%= tx.id %>/delete" method="POST" style="display:inline;">
+                <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <p style="color: #666; font-size: 0.9em;">
+    Showing <%= pagination.startItem %>–<%= pagination.endItem %> of <%= pagination.total %> transactions
+  </p>
+
+  
+  <div>
+    <% if (pagination.page > 1) { %>
+      <a href="/transactions?page=<%= pagination.page - 1 %>&type=<%= query.type || '' %>"><button>Previous</button></a>
+    <% } %>
+    
+    <% if (pagination.page < pagination.totalPages) { %>
+      <a href="/transactions?page=<%= pagination.page + 1 %>&type=<%= query.type || '' %>"><button>Next</button></a>
+    <% } %>
+  </div>
+<% } %>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    <%= typeof title !== 'undefined'
+      ? title + ' | FinTrack'
+      : 'FinTrack | Personal Finance'
+    %>
+  </title>
+
+  <link rel="stylesheet" href="/public/css/app.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+<% if (typeof user !== 'undefined' && user) { %>
+
+  <div class="app-container">
+
+    <header class="mobile-header">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+
+        <div>
+          <div class="brand-name">FinTrack</div>
+          <div class="brand-subtitle">Personal Finance</div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        onclick="toggleSidebar()"
+        aria-label="Toggle sidebar"
+      >
+        ☰
+      </button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-top">
+
+        <div class="brand sidebar-brand">
+          <div class="brand-icon">F</div>
+
+          <div>
+            <div class="brand-name">FinTrack</div>
+            <div class="brand-subtitle">Personal Finance</div>
+          </div>
+        </div>
+
+        <div class="user-card">
+          <div class="avatar">
+            <%= user.name
+              ? user.name.charAt(0).toUpperCase()
+              : 'U'
+            %>
+          </div>
+
+          <div class="user-info">
+            <strong><%= user.name %></strong>
+            <span>Personal Account</span>
+          </div>
+        </div>
+
+        <nav class="navigation">
+
+          <div class="nav-section-title">
+            MAIN
+          </div>
+
+          <a
+            href="/dashboard"
+            class="<%= currentPath === '/dashboard' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="/transactions"
+            class="<%= currentPath === '/transactions' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">↕</span>
+            <span>Transactions</span>
+          </a>
+
+          <div class="nav-section-title">
+            FINANCIAL PLANNING
+          </div>
+
+          <a
+            href="/fixed-costs"
+            class="<%= currentPath === '/fixed-costs' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">▣</span>
+            <span>Fixed Costs</span>
+          </a>
+
+          <a
+            href="/savings"
+            class="<%= currentPath === '/savings' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">◉</span>
+            <span>Savings Goals</span>
+          </a>
+
+          <a
+            href="/emergency-fund"
+            class="<%= currentPath === '/emergency-fund' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">+</span>
+            <span>Emergency Fund</span>
+          </a>
+
+          <a
+            href="/entertainment"
+            class="<%= currentPath === '/entertainment' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">♫</span>
+            <span>Entertainment</span>
+          </a>
+
+          <a
+            href="/investment"
+            class="<%= currentPath === '/investment' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">↗</span>
+            <span>Investment</span>
+          </a>
+
+          <div class="nav-section-title">
+            INSIGHTS
+          </div>
+
+          <a
+            href="/analytics"
+            class="<%= currentPath === '/analytics' ? 'active' : '' %>"
+          >
+            <span class="nav-icon">▥</span>
+            <span>Analytics</span>
+          </a>
+
+        </nav>
+
+      </div>
+
+      <div class="sidebar-bottom">
+
+        <div class="sidebar-divider"></div>
+
+        <form action="/logout" method="POST">
+          <button
+            type="submit"
+            class="logout-btn"
+          >
+            <span class="nav-icon logout-icon">↪</span>
+            <span>Logout</span>
+          </button>
+        </form>
+
+        <div class="version">
+          FinTrack v1.0.0
+        </div>
+
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+        <%- body %>
+      </div>
+    </main>
+
+  </div>
+
+<% } else { %>
+
+  <main class="auth-container">
+
+    <div class="auth-brand">
+
+      <div class="brand-icon">F</div>
+
+      <div>
+        <div class="brand-name">FinTrack</div>
+        <div class="brand-subtitle">Personal Finance</div>
+      </div>
+
+    </div>
+
+    <div class="auth-card">
+      <%- body %>
+    </div>
+
+    <div class="auth-footer">
+      Manage your money. Build your future.
+    </div>
+
+  </main>
+
+<% } %>
+
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+
+    if (sidebar) {
+      sidebar.classList.toggle('show');
+    }
+  }
+</script>
+
+</body>
+</html>

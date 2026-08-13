@@ -1,0 +1,43 @@
+<h2>Entertainment Budget Tracker</h2>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+  
+  <div style="flex: 1; min-width: 300px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+    <h3 style="margin-top: 0;">Period: <%= month %>/<%= year %></h3>
+    
+    <% if (budget) { 
+         const remaining = budget.monthly_budget - actualSpent;
+         const isOver = actualSpent > budget.monthly_budget;
+         const progress = Math.min((actualSpent / budget.monthly_budget) * 100, 100).toFixed(1);
+    %>
+      <p>Budget: <strong>Rp <%= Number(budget.monthly_budget).toLocaleString('id-ID') %></strong></p>
+      <p>Spent: <strong>Rp <%= Number(actualSpent).toLocaleString('id-ID') %></strong> (from 'Entertainment' transactions)</p>
+      
+      <div style="padding: 15px; border-radius: 4px; margin-top: 15px; background: <%= isOver ? '#f8d7da' : '#d4edda' %>; border: 1px solid <%= isOver ? '#f5c6cb' : '#c3e6cb' %>;">
+        <strong style="color: <%= isOver ? '#721c24' : '#155724' %>;">
+          <%= isOver ? 'OVER BUDGET' : 'Remaining' %>: Rp <%= Math.abs(remaining).toLocaleString('id-ID') %>
+        </strong>
+      </div>
+      
+      <div style="width: 100%; background: #e9ecef; border-radius: 4px; height: 16px; margin-top: 15px;">
+        <div style="width: <%= progress %>%; background: <%= isOver ? '#dc3545' : '#ffc107' %>; height: 100%; border-radius: 4px;"></div>
+      </div>
+    <% } else { %>
+      <p style="color: #666;">No budget set for this month.</p>
+    <% } %>
+  </div>
+
+  
+  <div style="flex: 1; min-width: 300px; padding: 20px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 8px;">
+    <h3 style="margin-top: 0;">Set Monthly Budget</h3>
+    <form action="/entertainment" method="POST">
+      <input type="hidden" name="month" value="<%= month %>">
+      <input type="hidden" name="year" value="<%= year %>">
+      
+      <label style="display:block; margin-bottom: 5px;">Entertainment Budget (Rp):</label>
+      <input type="number" name="monthly_budget" value="<%= budget ? budget.monthly_budget : '' %>" min="0" required style="width: 100%; padding: 10px; margin-bottom: 15px; box-sizing: border-box;">
+      
+      <button type="submit" style="width: 100%; padding: 10px; background: #6f42c1; color: white; border: none; border-radius: 4px;">Set Budget</button>
+    </form>
+  </div>
+</div>

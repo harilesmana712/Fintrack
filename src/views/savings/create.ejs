@@ -1,0 +1,156 @@
+<div style="max-width: 500px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+  <h2 style="margin-top: 0;">Create Savings Goal</h2>
+
+  <% if (error) { %>
+    <p style="color: #dc3545; padding: 10px; background: #f8d7da; border-radius: 4px;">
+      <%= error %>
+    </p>
+  <% } %>
+
+  <form action="/savings" method="POST">
+
+    <label style="font-weight: bold; display: block; margin-bottom: 5px;">
+      Goal Name:
+    </label>
+
+    <input
+      type="text"
+      name="name"
+      required
+      placeholder="e.g., New Laptop, Vacation"
+      style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;"
+    >
+
+    <label style="font-weight: bold; display: block; margin-bottom: 5px;">
+      Target Amount (Rp):
+    </label>
+
+    <input
+      type="number"
+      id="target_amount"
+      name="target_amount"
+      min="1"
+      required
+      placeholder="12000000"
+      style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;"
+    >
+
+    <label style="font-weight: bold; display: block; margin-bottom: 5px;">
+      Deadline:
+    </label>
+
+    <input
+      type="date"
+      id="deadline"
+      name="deadline"
+      required
+      style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;"
+    >
+
+    <div
+      style="padding: 12px; margin-bottom: 20px; background: #f8f9fa; border-radius: 6px;"
+    >
+      <div style="font-size: 14px; color: #6c757d;">
+        Required Monthly Contribution
+      </div>
+
+      <div
+        id="monthly_target_display"
+        style="font-size: 20px; font-weight: bold; margin-top: 5px;"
+      >
+        Rp 0
+      </div>
+
+      <div
+        id="duration_display"
+        style="font-size: 13px; color: #6c757d; margin-top: 5px;"
+      >
+        Masukkan target dan deadline
+      </div>
+    </div>
+
+    <!-- Nilai ini akan dikirim ke backend -->
+    <input
+      type="hidden"
+      id="monthly_target"
+      name="monthly_target"
+      value="0"
+    >
+
+    <button
+      type="submit"
+      style="width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold;"
+    >
+      Create Savings Plan
+    </button>
+
+    <div style="text-align: center; margin-top: 15px;">
+      <a
+        href="/savings"
+        style="color: #6c757d; text-decoration: none;"
+      >
+        Cancel
+      </a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  const targetAmountInput = document.getElementById('target_amount');
+  const deadlineInput = document.getElementById('deadline');
+  const monthlyTargetInput = document.getElementById('monthly_target');
+  const monthlyTargetDisplay = document.getElementById('monthly_target_display');
+  const durationDisplay = document.getElementById('duration_display');
+
+  function calculateMonthlyTarget() {
+    const targetAmount = Number(targetAmountInput.value);
+    const deadlineValue = deadlineInput.value;
+
+    if (!targetAmount || !deadlineValue) {
+      monthlyTargetInput.value = 0;
+      monthlyTargetDisplay.textContent = 'Rp 0';
+      durationDisplay.textContent = 'Masukkan target dan deadline';
+      return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const deadline = new Date(deadlineValue + 'T00:00:00');
+    deadline.setHours(0, 0, 0, 0);
+
+    if (deadline <= today) {
+      monthlyTargetInput.value = 0;
+      monthlyTargetDisplay.textContent = 'Rp 0';
+      durationDisplay.textContent = 'Deadline harus setelah hari ini';
+      return;
+    }
+
+    
+    let months =
+      (deadline.getFullYear() - today.getFullYear()) * 12 +
+      (deadline.getMonth() - today.getMonth());
+
+    
+    
+    if (deadline.getDate() >= today.getDate()) {
+      months += 1;
+    }
+
+    months = Math.max(months, 1);
+
+    const monthlyTarget = Math.ceil(targetAmount / months);
+
+    monthlyTargetInput.value = monthlyTarget;
+
+    monthlyTargetDisplay.textContent =
+      'Rp ' + monthlyTarget.toLocaleString('id-ID');
+
+    durationDisplay.textContent =
+      months + ' bulan sampai deadline';
+  }
+
+  targetAmountInput.addEventListener('input', calculateMonthlyTarget);
+  deadlineInput.addEventListener('change', calculateMonthlyTarget);
+</script>
